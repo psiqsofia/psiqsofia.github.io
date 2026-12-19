@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio · Social Data Science & Gender</title>
+  <meta name="description" content="Social data science portfolio with a gender focus: analysis of Colombian public data with Python." />
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde: #5eaa7d;
+      --verde-oscuro: #3f7f5a;
+      --texto: #333;
+      --gris: #666;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Questrial', sans-serif;
+      color: var(--texto);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    video.background-video {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      z-index: -1;
+      object-fit: cover;
+    }
+
+    /* Hide the video for people who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      video.background-video { display: none; }
+      body { background: #eef5f0; }
+    }
+
+    .portfolio-container {
+      background-color: rgba(255, 255, 255, 0.94);
+      max-width: 820px;
+      margin: 80px auto 60px;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ---------- Header ---------- */
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 { margin: 0 0 6px; font-size: 2rem; }
+    .subtitulo { color: var(--verde-oscuro); font-size: 1.15rem; margin: 0 0 16px; }
+    .intro { max-width: 620px; margin: 0 auto 20px; color: var(--gris); }
+
+    .contacto { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .boton {
+      display: inline-block;
+      background-color: var(--verde);
+      color: white;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .boton:hover { background-color: var(--verde-oscuro); text-decoration: none; }
+    .boton.secundario { background: white; color: var(--verde-oscuro); border: 2px solid var(--verde); }
+
+    /* ---------- Skills ---------- */
+    .habilidades { text-align: center; margin-bottom: 40px; }
+    .habilidades h2 { font-size: 1.1rem; color: var(--gris); font-weight: normal; margin-bottom: 10px; }
+
+    /* ---------- Projects ---------- */
+    h2.seccion { border-bottom: 2px solid var(--verde); padding-bottom: 6px; margin-top: 10px; }
+
+    .project {
+      margin-bottom: 34px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid #e2e2e2;
+    }
+    .project:last-of-type { border-bottom: none; }
+    .project h3 { margin: 0 0 6px; font-size: 1.3rem; }
+
+    .destacado {
+      background: #f3faf5;
+      border: 2px solid var(--verde);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .etiqueta {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--verde-oscuro);
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .hallazgo {
+      border-left: 4px solid var(--verde);
+      padding: 4px 0 4px 14px;
+      margin: 12px 0;
+      font-size: 1.05rem;
+    }
+
+    /* Mini bar chart for the featured project */
+    .barras { margin: 16px 0 8px; }
+    .fila { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14px; }
+    .fila .nombre { width: 150px; flex-shrink: 0; }
+    .fila .pista { flex: 1; background: #e4e4e4; border-radius: 6px; height: 22px; overflow: hidden; }
+    .fila .relleno {
+      height: 100%;
+      background: var(--verde);
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      box-sizing: border-box;
+    }
+    .fila .relleno.arte { background: #c0626b; }
+    .nota-grafico { font-size: 12px; color: var(--gris); margin: 0; }
+
+    .badges { margin: 10px 0; }
+    .badge {
+      display: inline-block;
+      background-color: var(--verde);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin: 0 5px 5px 0;
+    }
+
+    .enlaces { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 16px; }
+
+    summary { cursor: pointer; font-weight: bold; margin-top: 10px; color: var(--verde-oscuro); }
+
+    a { color: var(--verde-oscuro); text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; }
+
+    .proximamente { opacity: 0.85; }
+
+    /* ---------- Fixed buttons ---------- */
+    .boton-fijo {
+      position: fixed;
+      top: 20px;
+      background-color: var(--verde);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .boton-fijo:hover { background-color: var(--verde-oscuro); text-decoration: none; }
+    .lang-toggle { right: 20px; }
+    .volver { left: 20px; }
+
+    footer { text-align: center; color: var(--gris); font-size: 14px; margin-top: 30px; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 600px) {
+      .portfolio-container { margin: 20px 10px 90px; padding: 22px; }
+      .boton-fijo { top: auto; bottom: 20px; padding: 12px 18px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+      header h1 { font-size: 1.6rem; }
+      .destacado { padding: 16px; }
+      .fila .nombre { width: 105px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background video -->
+  <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="images/tech.mp4" type="video/mp4">
+  </video>
+
+  <a href="index.html" class="boton-fijo volver">⬅️ Go back</a>
+  <a href="portfolio-es.html" class="boton-fijo lang-toggle">Español 🇪🇸</a>
+
+  <main class="portfolio-container">
+
+    <!-- ===== Header ===== -->
+    <header>
+      <h1>[Your name]</h1>
+      <p class="subtitulo">Social Data Science · Gender Focus</p>
+      <p class="intro">
+        I turn public data into evidence about social inequalities in Colombia.
+        I clean and analyze large datasets with Python, validate my methods, and communicate
+        results clearly to support decision-making.
+      </p>
+      <div class="contacto">
+        <a class="boton" href="mailto:[your email]">✉️ Contact</a>
+        <a class="boton secundario" href="[your LinkedIn link]" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="boton secundario" href="https://github.com/psiqsofia" target="_blank" rel="noopener">GitHub</a>
+        <a class="boton secundario" href="[link to your CV in PDF]" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </header>
+
+    <!-- ===== Skills ===== -->
+    <section class="habilidades">
+      <h2>Tools and methods</h2>
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">Pandas</span>
+        <span class="badge">Inferential statistics</span>
+        <span class="badge">Scikit-learn</span>
+        <span class="badge">Power BI</span>
+        <span class="badge">Open data</span>
+        <span class="badge">Gender analysis</span>
+        <span class="badge">Data visualization</span>
+      </div>
+    </section>
+
+    <h2 class="seccion">Projects</h2>
+
+    <!-- ===== Featured project: SECOP ===== -->
+    <article class="project destacado">
+      <span class="etiqueta">★ Featured project · 2026</span>
+      <h3>Who gets on stage? The gender gap in public contracting of artists in Colombia</h3>
+      <p>
+        Analysis of the <strong>900,000 contracts</strong> the Colombian State signed with individuals
+        in 2026 (SECOP II), measuring how many women access public contracts in the arts.
+      </p>
+
+      <p class="hallazgo">
+        Women are the majority in public contracting, but a minority in the arts.
+        They receive only <strong>40%</strong> of arts contracts and <strong>42%</strong> of the money.
+      </p>
+
+      <div class="barras" role="img" aria-label="Share of contracts signed by women: 56% in other public contracts and 40% in the arts">
+        <div class="fila">
+          <span class="nombre">Other contracts</span>
+          <div class="pista"><div class="relleno" style="width:56%">56%</div></div>
+        </div>
+        <div class="fila">
+          <span class="nombre">Arts contracts</span>
+          <div class="pista"><div class="relleno arte" style="width:40%">40%</div></div>
+        </div>
+        <p class="nota-grafico">% of contracts signed by women, 2026. Statistically significant difference (p &lt; 0.001).</p>
+      </div>
+
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">Pandas</span>
+        <span class="badge">SciPy</span>
+        <span class="badge">Open data</span>
+        <span class="badge">Gender analysis</span>
+      </div>
+
+      <details>
+        <summary>View methodology and findings</summary>
+        <p><strong>Data:</strong> SECOP II – Electronic Contracts (datos.gov.co): 903,711 contracts with individuals signed in 2026.</p>
+        <p><strong>Cleaning:</strong> fault-tolerant reader for malformed records; removal of duplicates, impossible values (data-entry errors), and 3,407 companies registered under a personal ID.</p>
+        <p><strong>Classification:</strong> arts contracts identified through keywords, with false positives excluded (15,761 contracts). Self-reported gender from SECOP (85%) complemented by a custom name-based model that matches self-reported gender in <strong>97.7%</strong> of cases.</p>
+        <p><strong>Statistics:</strong> confidence intervals, two-proportion z-test, and Mann-Whitney test. The result holds when counting unique individuals and under two different gender-assignment methods.</p>
+        <p><strong>Key insight:</strong> women who do get contracts are not paid less per contract; nearly half are hired as professionals. <strong>The gap is in access, not in pay.</strong></p>
+      </details>
+
+      <div class="enlaces">
+        <a href="https://github.com/psiqsofia/brecha-genero-arte-secop" target="_blank" rel="noopener">🔗 Code and methodology on GitHub</a>
+        <!-- <a href="[video link]" target="_blank" rel="noopener">🎥 Watch the video</a> -->
+      </div>
+    </article>
+
+    <!-- ===== Youth suicide ===== -->
+    <article class="project">
+      <h3>Suicide among Colombian youth (2015–2023)</h3>
+      <p>Exploratory analysis and interactive dashboard based on data from Medicina Legal (Colombia), focused on patterns by age, region, gender, and cause.</p>
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">Pandas</span>
+        <span class="badge">Power BI</span>
+        <span class="badge">Seaborn</span>
+        <span class="badge">EDA</span>
+      </div>
+      <details>
+        <summary>View more</summary>
+        <div style="margin-top: 1rem;">
+          <img src="images/dashboard_preview.jpg" alt="Power BI dashboard on youth suicide in Colombia, with filters by sex, age, and region"
+               style="max-width: 100%; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        </div>
+        <p><strong>Goal:</strong> analyze suicide trends among Colombian youth from 2015 to 2023.</p>
+        <p><strong>Exploration:</strong> filters by department, age group, and cause of death; visualized with barplots, heatmaps, and interactive dashboards.</p>
+        <p><strong>Key insight:</strong> strong regional and age-related patterns, with higher concentrations among school-aged youth and in certain regions. The dashboard allows dynamic filtering by life stage, sex, and region.</p>
+      </details>
+      <div class="enlaces">
+        <a href="https://github.com/psiqsofia/suicidio_juvenil_colombia" target="_blank" rel="noopener">🔗 View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- ===== Healthcare demand Boyacá ===== -->
+    <article class="project">
+      <h3>Predictive model of healthcare demand – Boyacá</h3>
+      <p>Descriptive and predictive analysis of the demand for medical services in a public hospital in Boyacá, based on the municipal health bulletin, to support evidence-based public policy.</p>
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">Scikit-learn</span>
+        <span class="badge">Machine Learning</span>
+        <span class="badge">Seaborn</span>
+      </div>
+      <details>
+        <summary>View more</summary>
+        <p><strong>Goal:</strong> analyze and predict medical demand patterns using demographic and health service data.</p>
+        <p><strong>Exploration:</strong> segmentation by gender, age group, and disease blocks aligned with public health priorities (cardiovascular, musculoskeletal, and mental health).</p>
+        <p><strong>Modeling:</strong> compared Logistic Regression, Random Forest, Gradient Boosting, SVM, KNN, and Naive Bayes; ensemble models performed best (≈46% accuracy).</p>
+        <p><strong>Key insight:</strong> women attend more medical consultations, with a gap that starts in adolescence and widens in adulthood. The system remains reactive rather than preventive.</p>
+      </details>
+      <div class="enlaces">
+        <a href="https://github.com/psiqsofia/healthcare-demand-boyaca" target="_blank" rel="noopener">🔗 View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- ===== Bank marketing ===== -->
+    <article class="project">
+      <h3>Bank marketing prediction</h3>
+      <p>Classification model to predict whether a client will accept a bank’s phone marketing campaign, using real historical data and addressing data leakage.</p>
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">Scikit-learn</span>
+        <span class="badge">Random Forest</span>
+        <span class="badge">Jupyter</span>
+      </div>
+      <details>
+        <summary>View more</summary>
+        <p><strong>Preprocessing:</strong> encoded categorical variables, normalized data, and removed the 'duration' variable to prevent data leakage.</p>
+        <p><strong>Model:</strong> compared Random Forest classifiers with and without 'duration'.</p>
+        <p><strong>Key insight:</strong> the model without 'duration' is slightly less accurate but realistic and usable before the call, with a balanced F1-score for the minority class.</p>
+      </details>
+      <div class="enlaces">
+        <a href="https://github.com/psiqsofia/bank-marketing" target="_blank" rel="noopener">🔗 View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- ===== Raves ===== -->
+    <article class="project">
+      <h3>Mystical experience prediction at raves</h3>
+      <p>Neural network to predict mystical experiences at rave events from psychological and contextual factors (synthetic data).</p>
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">Keras</span>
+        <span class="badge">Neural networks</span>
+      </div>
+      <details>
+        <summary>View more</summary>
+        <p><strong>Model:</strong> feedforward neural network trained for 50 epochs, with 68% test accuracy.</p>
+        <p><strong>Evaluation:</strong> good identification of “No” cases but difficulty with “Yes” cases due to class imbalance.</p>
+        <p><strong>Insight:</strong> euphoric state, connection with others, and high spirituality are strong predictors.</p>
+      </details>
+      <div class="enlaces">
+        <a href="https://github.com/psiqsofia/rave_mystical_experience_prediction" target="_blank" rel="noopener">🔗 View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- ===== Páramos (coming soon) ===== -->
+    <article class="project proximamente">
+      <span class="etiqueta">In progress</span>
+      <h3>The Páramo Law in Boyacá: an evidence-based evaluation</h3>
+      <p>A data-driven evaluation of how the Páramo Protection Law is reshaping different dynamics in Boyacá. It integrates open data from regional environmental authorities, satellite imagery, and geographic information from IGAC to analyze changes in land use, conservation effectiveness, and community impacts, with a rural and gender perspective.</p>
+      <div class="badges">
+        <span class="badge">GIS</span>
+        <span class="badge">Satellite data</span>
+        <span class="badge">Environmental policy</span>
+        <span class="badge">Gender analysis</span>
+      </div>
+    </article>
+
+    <footer>
+      Working on social data, public policy, or gender equity? <a href="mailto:[your email]">Let’s talk</a>.
+    </footer>
+  </main>
+
+</body>
+</html>
